@@ -1,0 +1,61 @@
+
+# Create and activate
+python3 -m venv ~/venvs/proteinmpnn_env
+source ~/venvs/proteinmpnn_env/bin/activate
+
+pip install pyrosetta --find-links https://west.rosettacommons.org/pyrosetta/quarterly/release
+
+# Core deps
+pip install --upgrade pip
+pip install torch==2.0 biopython ml-collections
+
+# Clone ProteinMPNN into the repo
+cd /p/project1/profound/al-zeqri1/dl_binder_design/mpnn_fr
+git clone https://github.com/dauparas/ProteinMPNN.git
+
+
+
+
+
+# Deactivate first  if still in proteinmpnn_env
+deactivate
+
+# Create and activate
+python3 -m venv envs/af2_env
+source ~/venvs/af2_env/bin/activate
+
+pip install --upgrade pip
+
+# Core deps
+pip install tensorflow
+pip install biopython ml-collections dm-haiku dm-tree mock
+
+# JAX with CUDA 12
+pip install "jax[cuda12_pip]==0.4.20" \
+    --find-links https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+
+
+pip install "jaxlib==0.4.20+cuda12.cudnn89" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html     
+
+
+
+
+
+
+
+add module load cuDNN/8.9.2.26-CUDA-12 
+
+
+
+
+
+fix the error of 
+
+# Find the file
+HAIKU_PATH=/p/project1/profound/al-zeqri1/dl_binder_design/envs/af2_env/lib/python3.11/site-packages/haiku/_src/stateful.py
+
+# Patch tree_multimap -> tree_map
+sed -i 's/jax\.tree_multimap/jax.tree_map/g' $HAIKU_PATH
+
+# Verify the change
+grep -n "tree_multimap\|tree_map" $HAIKU_PATH | head -20

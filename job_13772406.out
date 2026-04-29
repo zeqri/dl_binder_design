@@ -1,0 +1,33 @@
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                                  PyRosetta-4                                  │
+│               Created in JHU by Sergey Lyskov and PyRosetta Team              │
+│               (C) Copyright Rosetta Commons Member Institutions               │
+│                                                                               │
+│ NOTE: USE OF PyRosetta FOR COMMERCIAL PURPOSES REQUIRES PURCHASE OF A LICENSE │
+│          See LICENSE.PyRosetta.md or email license@uw.edu for details         │
+└───────────────────────────────────────────────────────────────────────────────┘
+PyRosetta-4 2026 [Rosetta PyRosetta4.Release.python311.ubuntu 2026.03+releasequarterly.5e498f1409c68ade56c8ce5842bf79e1b02e8db4 2026-01-13T13:24:11] retrieved from: http://www.pyrosetta.org
+////////////////////////////////////////////////////////////
+Found GPU and will use it to run AF2
+////////////////////////////////////////////////////////////
+
+Non-unique residue indices detected for tag: /p/project1/profound/al-zeqri1/dl_binder_design/outputs/mpnn_out_red/design_764_dldesign_0.pdb. This will cause AF2 to yield garbage outputs.
+Renumbering /p/project1/profound/al-zeqri1/dl_binder_design/outputs/mpnn_out_red/design_764_dldesign_0.pdb
+Chains found in /p/project1/profound/al-zeqri1/dl_binder_design/outputs/mpnn_out_red/design_764_dldesign_0.pdb: ['A', 'B', 'C', 'D', 'E']
+Binder chain: E
+Target chains: ['A', 'B', 'C', 'D']
+Processing struct with tag: design_764_dldesign_0
+The distance between residues 47 and 48 is 74.92 A > limit 3.0 A.
+I'm going to insert a chainbreak after residue 47
+The distance between residues 50 and 51 is 6.78 A > limit 3.0 A.
+I'm going to insert a chainbreak after residue 50
+The distance between residues 112 and 113 is 35.42 A > limit 3.0 A.
+I'm going to insert a chainbreak after residue 112
+The distance between residues 726 and 727 is 92.23 A > limit 3.0 A.
+I'm going to insert a chainbreak after residue 726
+The distance between residues 1340 and 1341 is 79.55 A > limit 3.0 A.
+I'm going to insert a chainbreak after residue 1340
+Running model_1_ptm
+Tag: design_764_dldesign_0 finished AF2 prediction in 334.21372222620994 seconds
+{'plddt_total': 87.14308602034669, 'plddt_binder': 29.109272816132084, 'plddt_target': 89.1786003640766, 'pae_binder': 15.302475, 'pae_target': 14.079054, 'pae_interaction': 27.803232192993164, 'binder_aligned_rmsd': 10.406735, 'target_aligned_rmsd': 52.300175, 'time': 376.5584278870374}
+Tag: design_764_dldesign_0_af2pred reported success in 376.5584278870374 seconds
